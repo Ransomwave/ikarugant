@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -34,6 +35,8 @@ public class PlayerShip : MonoBehaviour {
     private bool _currentColor = true; // true=white, false=black
 
     private Coroutine _shootRoutine;
+
+    public static event Action OnPlayerDied = delegate { };
 
     private IEnumerator Shoot() {
         while (true) {
@@ -111,7 +114,7 @@ public class PlayerShip : MonoBehaviour {
         } else {
             print($"PlayerShip collided with {collision.gameObject.name} on layer {LayerMask.LayerToName(collision.gameObject.layer)}");
             print($"Died because tag {collision.gameObject.tag} is not the same as {tag}");
-            GameManager.Instance.InvokeGameOver();
+            OnPlayerDied.Invoke();
             Instantiate(_explosionPrefab, transform.position, Quaternion.identity);
             Destroy(gameObject);
         }

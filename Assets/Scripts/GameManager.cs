@@ -38,6 +38,9 @@ public class GameManager : MonoBehaviour {
         if (Instance == this) Instance = null;
     }
 
+    private void OnEnable() => PlayerShip.OnPlayerDied += InvokeGameOver;
+    private void OnDisable() => PlayerShip.OnPlayerDied -= InvokeGameOver;
+
     private void Start() {
         StartCoroutine(SpawnEnemies());
     }
