@@ -1,10 +1,13 @@
-using UnityEditor.MPE;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(SpriteRenderer))]
 public class PlayerShip : MonoBehaviour {
+    private const string PLAYER_PROJECTILES_LAYER = "PlayerProjectile";
+    private const float SHOOT_DELAY = .5f;
+
     [SerializeField] private InputActionReference _inputMoveRef;
     private InputAction _inputMove;
     private Vector2 _inputMovement;
@@ -24,18 +27,32 @@ public class PlayerShip : MonoBehaviour {
 
     [SerializeField] private float _speed = 3f;
 
-    private const string PLAYER_PROJECTILES_LAYER = "PlayerProjectile";
-
     private int _energy = 0;
     private bool _currentColor = true; // true=white, false=black
 
-    private void Shoot(InputAction.CallbackContext context) {
-        foreach (var muzzle in _projectileSpawnPoints) {
-            var projectile = Instantiate(_projectilePrefab, muzzle.position, muzzle.rotation);
-            projectile.tag = _currentColor ? "White" : "Black"; // set the tag before it's enabled
-            projectile.gameObject.layer = LayerMask.NameToLayer(PLAYER_PROJECTILES_LAYER);
-            projectile.gameObject.SetActive(true);
+    private Coroutine _shootRoutine;
+
+    private IEnumerator Shoot() {
+        while (true) {
+            foreach (var muzzle in _projectileSpawnPoints) {
+                var projectile = Instantiate(_projectilePrefab, muzzle.position, muzzle.rotation);
+                projectile.tag = _currentColor ? "White" : "Black"; // set the tag before it's enabled
+                projectile.gameObject.layer = LayerMask.NameToLayer(PLAYER_PROJECTILES_LAYER);
+                projectile.gameObject.SetActive(true);
+
+            }
+            yield return new WaitForSeconds(SHOOT_DELAY);
         }
+    }
+
+    private void StartShooting(InputAction.CallbackContext context) {
+        _shootRoutine = StartCoroutine(Shoot());
+    }
+
+    private void StopShooting(InputAction.CallbackContext context) {
+        if (_shootRoutine == null) return;
+        StopCoroutine(_shootRoutine);
+        _shootRoutine = null;
     }
 
     private void SwitchColor(InputAction.CallbackContext context) {
@@ -64,12 +81,16 @@ public class PlayerShip : MonoBehaviour {
     }
 
     private void OnEnable() {
-        _inputShootRef.action.performed += Shoot;
+        // _inputShootRef.action.performed += Shoot;
+        _inputShootRef.action.started += StartShooting;
+        _inputShootRef.action.canceled += StopShooting;
         _inputCanviarColorRef.action.performed += SwitchColor;
     }
 
     private void OnDisable() {
-        _inputShootRef.action.performed -= Shoot;
+        // _inputShootRef.action.performed -= Shoot;
+        _inputShootRef.action.started -= StartShooting;
+        _inputShootRef.action.canceled -= StopShooting;
         _inputCanviarColorRef.action.performed -= SwitchColor;
     }
 

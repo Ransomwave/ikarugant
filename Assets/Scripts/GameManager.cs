@@ -7,8 +7,6 @@ public class GameManager : MonoBehaviour {
     public readonly Vector3 ENEMY_SPAWN_POS = new(0, 3.4f, 0);
     public const string GAME_OVER_SCENE = "GameOverScene";
 
-    private static readonly WaitForSeconds _waitForSeconds3 = new(3);
-
     public static GameManager Instance { get; private set; }
 
     // [SerializeField] private PlayerShip _playerShipPrefab;
@@ -24,6 +22,7 @@ public class GameManager : MonoBehaviour {
 
     private bool _gameOver = false;
     private int _score = 0;
+    private int _enemySpawnTimeout = 3;
 
     private (int Count, EnemyType Type) _combo = (0, EnemyType.White);
 
@@ -52,7 +51,7 @@ public class GameManager : MonoBehaviour {
             var enemy = Instantiate(_enemyShipPrefab, randomPosition, _enemyShipPrefab.transform.rotation);
             enemy.Initialize(randomEnemyData);
 
-            yield return _waitForSeconds3;
+            yield return new WaitForSeconds(_enemySpawnTimeout);
         }
     }
 
@@ -78,7 +77,6 @@ public class GameManager : MonoBehaviour {
     }
 
     public void OnEnemyDeath(EnemyData enemyData) {
-
         if (enemyData.enemyType == _combo.Type) {
             _combo.Count++;
         } else {
@@ -88,5 +86,12 @@ public class GameManager : MonoBehaviour {
 
         _score += 100 * _combo.Count * enemyData.hp;
         OnScoreChanged.Invoke(_score);
+
+        if (_score >= 5_000) {
+            _enemySpawnTimeout = 2;
+        } else if (_score >= 10_000) {
+            // TODO: too complex, maybe do this later
+            // you'd only have to stop the spawn coroutine and do enemy data shenanigans
+        }
     }
 }
