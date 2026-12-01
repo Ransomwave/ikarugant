@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6034160750235629981
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3896011582719818240}
+  - component: {fileID: 4789750672692146143}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3896011582719818240
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6034160750235629981}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.22624, y: -2.30066, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4789750672692146143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6034160750235629981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cfa07feac1641647bcd9de32b25c858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  _enemyShipPrefab: {fileID: 4016165302155754980, guid: 9982c6c8ecd74de469594830415e1fec, type: 3}
+  _enemyDatas:
+  - {fileID: 11400000, guid: 194f242047bb9a74c8571738ab4ace7e, type: 2}
+  - {fileID: 11400000, guid: 513f9fc8b33d5fc4ca6a3ff7c8405ba1, type: 2}
+  - {fileID: 11400000, guid: cb79ab64d7515ae46a0a5b9216c158dd, type: 2}
+  - {fileID: 11400000, guid: b87bf4f7d24ac6f44a75321db5c85e3e, type: 2}
+  _playerStats: {fileID: 11400000, guid: 7610127ab402d724aad055fe36e225d9, type: 2}
