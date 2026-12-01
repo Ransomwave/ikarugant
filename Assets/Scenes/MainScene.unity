@@ -3639,14 +3639,14 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1163389355}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
+  m_LinearDamping: 2
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -3673,6 +3673,7 @@ MonoBehaviour:
   _inputMoveRef: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _inputCanviarColorRef: {fileID: 2411907206095950430, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _explosionPrefab: {fileID: 1396131443511284645, guid: 5d63b10cda0692242b5b1b3ac51b819f, type: 3}
+  _bombEffectorPrefab: {fileID: 7788759229179098063, guid: b96ffb995da28ce468069889df851f99, type: 3}
   _inputShootRef: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _projectilePrefab: {fileID: 3769166005241450512, guid: b49a003a412ca654398097bb3deb8454, type: 3}
   _projectileSpawnPoints:

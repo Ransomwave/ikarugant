@@ -56,7 +56,7 @@ public class GameManager : MonoBehaviour {
     }
 
     public void InvokeMegaBomb(int energy) {
-        OnMegaBomb.Invoke(energy);
+        OnMegaBomb.Invoke(energy / 4);
     }
 
     public void InvokeGameOver() {

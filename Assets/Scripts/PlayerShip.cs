@@ -15,6 +15,7 @@ public class PlayerShip : MonoBehaviour {
     [SerializeField] private InputActionReference _inputCanviarColorRef;
 
     [SerializeField] private ParticleSystem _explosionPrefab;
+    [SerializeField] private PointEffector2D _bombEffectorPrefab;
 
     // Projectiles
     [SerializeField] private InputActionReference _inputShootRef;
@@ -62,6 +63,9 @@ public class PlayerShip : MonoBehaviour {
 
         if (_energy >= 4) {
             GameManager.Instance.InvokeMegaBomb(_energy);
+
+            var bombEffector = Instantiate(_bombEffectorPrefab, transform.position, Quaternion.identity);
+            Destroy(bombEffector, .5f);
         }
     }
 

@@ -6,6 +6,7 @@ using UnityEngine;
 public class EnemyShip : MonoBehaviour {
     private static readonly WaitForSeconds _shootDebounce = new(2f);
     private const string ENEMY_PROJECTILES_LAYER = "EnemyProjectile";
+    private const float KNOCKBACK_IMPULSE = 2f;
 
     [SerializeField] private EnemyData _enemyData;
 
@@ -68,15 +69,21 @@ public class EnemyShip : MonoBehaviour {
     }
 
     private void OnTriggerEnter2D(Collider2D collision) {
-        // if (collision.gameObject.layer != LayerMask.NameToLayer(ENEMY_PROJECTILES_LAYER)) {
-        if (collision.TryGetComponent<Projectile>(out var projectile)) {
+        var hitByProjectile = collision.TryGetComponent<Projectile>(out var projectile);
+        var knockbackDirection = Vector2.zero;
+
+        if (hitByProjectile) {
+            knockbackDirection = (transform.position - projectile.transform.position).normalized;
             projectile.Release();
         }
-        // }
 
-        if (collision.CompareTag(tag)) return;
+        if (!collision.CompareTag(tag)) {
+            TakeDamage(1);
+        }
 
-        TakeDamage(1);
+        if (hitByProjectile && _hp > 0) {
+            _rigidbody.AddForce(knockbackDirection * KNOCKBACK_IMPULSE, ForceMode2D.Impulse);
+        }
     }
 
     private void TakeDamage(int amount) {
