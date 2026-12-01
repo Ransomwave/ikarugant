@@ -25,6 +25,8 @@ public class GameManager : MonoBehaviour {
     private bool _gameOver = false;
     private int _score = 0;
 
+    private (int Count, EnemyType Type) _combo = (0, EnemyType.White);
+
     private void Awake() {
         if (Instance != null && Instance != this) {
             Destroy(gameObject);
@@ -75,8 +77,16 @@ public class GameManager : MonoBehaviour {
         SceneManager.LoadScene(GAME_OVER_SCENE);
     }
 
-    public void OnEnemyDeath() {
-        _score += 100;
+    public void OnEnemyDeath(EnemyData enemyData) {
+
+        if (enemyData.enemyType == _combo.Type) {
+            _combo.Count++;
+        } else {
+            _combo.Count = 1;
+            _combo.Type = enemyData.enemyType;
+        }
+
+        _score += 100 * _combo.Count * enemyData.hp;
         OnScoreChanged.Invoke(_score);
     }
 }

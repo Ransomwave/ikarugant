@@ -18,7 +18,7 @@ public class EnemyShip : MonoBehaviour {
     private Rigidbody2D _rigidbody;
     private SpriteRenderer _spriteRenderer;
 
-    private float _hp = 1f;
+    private int _hp = 1;
 
     private void Awake() {
         _rigidbody = GetComponent<Rigidbody2D>();
@@ -41,13 +41,13 @@ public class EnemyShip : MonoBehaviour {
         _enemyData = enemyData;
         _hp = _enemyData.hp;
 
-        if (_enemyData.enemyType == EnemyData.EnemyType.White) {
+        if (_enemyData.enemyType == EnemyType.White) {
             _spriteRenderer.sprite = _whiteSprite;
-        } else if (_enemyData.enemyType == EnemyData.EnemyType.Black) {
+        } else if (_enemyData.enemyType == EnemyType.Black) {
             _spriteRenderer.sprite = _blackSprite;
         }
 
-        tag = _enemyData.enemyType == EnemyData.EnemyType.White ? Colors.White : Colors.Black;
+        tag = _enemyData.enemyType == EnemyType.White ? Colors.White : Colors.Black;
     }
 
     private void HandleMegaBomb(int energy) {
@@ -79,12 +79,12 @@ public class EnemyShip : MonoBehaviour {
         TakeDamage(1);
     }
 
-    private void TakeDamage(float amount) {
+    private void TakeDamage(int amount) {
         _hp -= amount;
 
         if (_hp <= 0) {
             Destroy(gameObject); // `this` referers to the script, we need to access the GameObject to destroy the whole enemy ship
-            GameManager.Instance.OnEnemyDeath();
+            GameManager.Instance.OnEnemyDeath(_enemyData);
         }
     }
 }
