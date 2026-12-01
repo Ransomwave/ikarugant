@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 [RequireComponent(typeof(Rigidbody2D))]
 
 [RequireComponent(typeof(BoxCollider2D))]
@@ -15,6 +16,7 @@ public class Projectile : PooledObject {
 
     [SerializeField] private Sprite _whiteSprite;
     [SerializeField] private Sprite _blackSprite;
+    [SerializeField] private Light2D _light;
 
     private void Awake() {
         _rigidbody = GetComponent<Rigidbody2D>();
@@ -30,6 +32,7 @@ public class Projectile : PooledObject {
         tag = colorTag;
         gameObject.layer = layer;
         _spriteRenderer.sprite = colorTag == Colors.White ? _whiteSprite : _blackSprite;
+        _light.color = colorTag == Colors.White ? Color.white : Color.purple;
     }
 
     public override void OnDespawn() {

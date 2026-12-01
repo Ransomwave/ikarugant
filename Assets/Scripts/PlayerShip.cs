@@ -14,6 +14,8 @@ public class PlayerShip : MonoBehaviour {
 
     [SerializeField] private InputActionReference _inputCanviarColorRef;
 
+    [SerializeField] private ParticleSystem _explosionPrefab;
+
     // Projectiles
     [SerializeField] private InputActionReference _inputShootRef;
     [SerializeField] private Projectile _projectilePrefab;
@@ -106,6 +108,7 @@ public class PlayerShip : MonoBehaviour {
             print($"PlayerShip collided with {collision.gameObject.name} on layer {LayerMask.LayerToName(collision.gameObject.layer)}");
             print($"Died because tag {collision.gameObject.tag} is not the same as {tag}");
             GameManager.Instance.InvokeGameOver();
+            Instantiate(_explosionPrefab, transform.position, Quaternion.identity);
             Destroy(gameObject);
         }
     }

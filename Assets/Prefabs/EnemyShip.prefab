@@ -250,3 +250,4 @@ MonoBehaviour:
   - {fileID: 3035891132055424037}
   - {fileID: 1637541058348977468}
   _projectilePrefab: {fileID: 3769166005241450512, guid: b49a003a412ca654398097bb3deb8454, type: 3}
+  _explosionPrefab: {fileID: 1396131443511284645, guid: 5d63b10cda0692242b5b1b3ac51b819f, type: 3}

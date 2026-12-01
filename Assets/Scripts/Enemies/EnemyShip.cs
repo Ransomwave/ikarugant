@@ -15,6 +15,8 @@ public class EnemyShip : MonoBehaviour {
     [SerializeField] private Transform[] _projectileSpawnPoints;
     [SerializeField] private Projectile _projectilePrefab;
 
+    [SerializeField] private ParticleSystem _explosionPrefab;
+
     private Rigidbody2D _rigidbody;
     private SpriteRenderer _spriteRenderer;
 
@@ -81,6 +83,7 @@ public class EnemyShip : MonoBehaviour {
         _hp -= amount;
 
         if (_hp <= 0) {
+            Instantiate(_explosionPrefab, transform.position, Quaternion.identity);
             Destroy(gameObject); // `this` referers to the script, we need to access the GameObject to destroy the whole enemy ship
             GameManager.Instance.OnEnemyDeath(_enemyData);
         }
