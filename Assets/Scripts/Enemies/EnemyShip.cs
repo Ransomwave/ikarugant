@@ -57,11 +57,9 @@ public class EnemyShip : MonoBehaviour {
     private IEnumerator Shoot() {
         while (true) {
             foreach (var muzzle in _projectileSpawnPoints) {
-                var projectile = Instantiate(_projectilePrefab, muzzle.position, muzzle.rotation);
-                projectile.tag = tag; // shoot the same color as the enemy ship
-                projectile.transform.rotation = muzzle.rotation; // set the rotation of the projectile to match the muzzle
-                projectile.gameObject.layer = LayerMask.NameToLayer(ENEMY_PROJECTILES_LAYER);
-                projectile.gameObject.SetActive(true);
+                // var projectile = Instantiate(_projectilePrefab, muzzle.position, muzzle.rotation);
+                var projectile = PoolManager.Spawn(_projectilePrefab, muzzle.position, muzzle.rotation);
+                projectile.Initialize(tag, LayerMask.NameToLayer(ENEMY_PROJECTILES_LAYER)); // shoot the same color as the enemy ship
             }
             yield return _shootDebounce;
         }
@@ -70,7 +68,7 @@ public class EnemyShip : MonoBehaviour {
     private void OnTriggerEnter2D(Collider2D collision) {
         // if (collision.gameObject.layer != LayerMask.NameToLayer(ENEMY_PROJECTILES_LAYER)) {
         if (collision.TryGetComponent<Projectile>(out var projectile)) {
-            Destroy(projectile.gameObject);
+            projectile.Release();
         }
         // }
 

@@ -35,10 +35,9 @@ public class PlayerShip : MonoBehaviour {
     private IEnumerator Shoot() {
         while (true) {
             foreach (var muzzle in _projectileSpawnPoints) {
-                var projectile = Instantiate(_projectilePrefab, muzzle.position, muzzle.rotation);
-                projectile.tag = _currentColor ? "White" : "Black"; // set the tag before it's enabled
-                projectile.gameObject.layer = LayerMask.NameToLayer(PLAYER_PROJECTILES_LAYER);
-                projectile.gameObject.SetActive(true);
+                // var projectile = Instantiate(_projectilePrefab, muzzle.position, muzzle.rotation);
+                var projectile = PoolManager.Spawn(_projectilePrefab, muzzle.position, muzzle.rotation);
+                projectile.Initialize(_currentColor ? Colors.White : Colors.Black, LayerMask.NameToLayer(PLAYER_PROJECTILES_LAYER));
 
             }
             yield return new WaitForSeconds(SHOOT_DELAY);
@@ -97,7 +96,7 @@ public class PlayerShip : MonoBehaviour {
     private void OnTriggerEnter2D(Collider2D collision) {
         // if (collision.gameObject.layer != LayerMask.NameToLayer(PLAYER_PROJECTILES_LAYER)) {
         if (collision.TryGetComponent<Projectile>(out var projectile)) {
-            Destroy(projectile.gameObject);
+            projectile.Release();
         }
         // }
 
