@@ -65,7 +65,7 @@ public class PlayerShip : MonoBehaviour {
             GameManager.Instance.InvokeMegaBomb(_energy);
 
             var bombEffector = Instantiate(_bombEffectorPrefab, transform.position, Quaternion.identity);
-            Destroy(bombEffector, .5f);
+            Destroy(bombEffector.gameObject, .5f);
         }
     }
 
